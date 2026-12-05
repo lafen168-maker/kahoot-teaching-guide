@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kahoot! 教學操作與工作管理互動指南</title>
+  <style>
+    :root {
+      --k-purple: #46178f;
+      --k-purple-dark: #2d0f5e;
+      --k-purple-light: #f3ecff;
+      --k-blue: #1368ce;
+      --k-red: #e21b3c;
+      --k-yellow: #d89e00;
+      --k-green: #26890c;
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #1e2235;
+      --muted: #5c637a;
+      --border: #e4e7f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(30, 34, 53, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--k-purple-dark) 0%, var(--k-purple) 60%, #6b2ec7 100%);
+      color: #fff;
+      padding: 26px 24px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(45, 15, 94, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: #fff;
+      color: var(--k-purple);
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.86rem;
+      opacity: 0.88;
+    }
+
+    .quick-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background 0.2s;
+    }
+
+    .quick-link:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .nav-tab.active {
+      background: #fff;
+      color: var(--k-purple);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1220px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      color: var(--k-purple-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .chip:hover {
+      border-color: var(--k-purple);
+      color: var(--k-purple);
+    }
+
+    .chip.active {
+      background: var(--k-purple);
+      color: #fff;
+      border-color: var(--k-purple);
+    }
+
+    /* Feature Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #c7b2f0;
+      box-shadow: 0 10px 26px rgba(70, 23, 143, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-en {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--k-purple);
+      background: var(--k-purple-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-free { background: #e6f6e6; color: #1b6b08; }
+    .badge-paid { background: #fff3d6; color: #9c6b00; }
+    .badge-core { background: #e6f0ff; color: #0e4fa3; }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-footer {
+      font-size: 0.82rem;
+      color: var(--k-purple);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Modal for Feature Details */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 40, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      max-width: 580px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #f0f2f8;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal h3 {
+      font-size: 1.3rem;
+      color: var(--k-purple-dark);
+      margin-bottom: 4px;
+    }
+
+    .modal-box {
+      background: #f8f9fd;
+      border-left: 4px solid var(--k-purple);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    /* Step-by-Step Walkthrough */
+    .stepper-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .stepper-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 6px;
+      transition: all 0.18s;
+    }
+
+    .step-item:hover {
+      background: #f6f3fc;
+    }
+
+    .step-item.active {
+      background: var(--k-purple-light);
+      border-color: #c8aff7;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e6e8f2;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-item.active .step-num {
+      background: var(--k-purple);
+      color: #fff;
+    }
+
+    .step-item.done .step-num {
+      background: var(--k-green);
+      color: #fff;
+    }
+
+    .step-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-bar-wrap {
+      height: 8px;
+      background: #eceff7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--k-purple), var(--k-blue));
+      transition: width 0.3s ease;
+    }
+
+    /* Simulated Kahoot UI Mockup */
+    .mockup-window {
+      border: 1px solid #d5daf0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 18px 0;
+      background: #f2f4fb;
+    }
+
+    .mockup-topbar {
+      background: #2b1259;
+      color: #fff;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .mockup-body {
+      padding: 18px;
+      min-height: 210px;
+      position: relative;
+    }
+
+    .ui-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: #fff;
+      border: 1px solid #d7dce8;
+      margin: 4px;
+    }
+
+    .ui-pill.highlight {
+      background: var(--k-blue);
+      color: #fff;
+      border-color: var(--k-blue);
+      box-shadow: 0 0 0 4px rgba(19, 104, 206, 0.24);
+      animation: pulse 1.6s infinite;
+    }
+
+    .ui-pill.highlight-green {
+      background: var(--k-green);
+      color: #fff;
+      border-color: var(--k-green);
+      box-shadow: 0 0 0 4px rgba(38, 137, 12, 0.24);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .kahoot-answers-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .k-ans {
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .k-red { background: var(--k-red); }
+    .k-blue { background: var(--k-blue); }
+    .k-yellow { background: var(--k-yellow); }
+    .k-green { background: var(--k-green); }
+
+    .checklist {
+      list-style: none;
+      margin: 14px 0 18px;
+    }
+
+    .checklist li {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8f9fd;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      cursor: pointer;
+    }
+
+    .checklist li input {
+      margin-top: 4px;
+      accent-color: var(--k-purple);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .step-nav-btns {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--k-purple);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--k-purple-dark);
+    }
+
+    .btn-secondary {
+      background: #ebeef6;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #dde2f0;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Workspace & Comparison */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 1.12rem;
+      color: var(--k-purple-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f5f3fb;
+      color: var(--k-purple-dark);
+      font-weight: 700;
+    }
+
+    /* Glossary */
+    .search-input {
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 14px;
+      border: 1px solid #cfd5e6;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--k-purple);
+      box-shadow: 0 0 0 3px rgba(70, 23, 143, 0.12);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .term-en {
+      font-weight: 800;
+      color: var(--k-purple);
+      font-size: 1rem;
+    }
+
+    .term-zh {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin: 2px 0 6px;
+    }
+
+    .term-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .term-cat {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      background: #eef1f8;
+      color: #4b5370;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Sandbox Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cfd5e6;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .char-ok { color: var(--k-green); }
+    .char-over { color: var(--k-red); font-weight: 800; }
+
+    .code-box {
+      background: #1c1929;
+      color: #e9e4ff;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e2235;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      pointer-events: none;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge">Kahoot!</div>
+        <div>
+          <h1>Kahoot! 全功能教學與工作管理互動指南</h1>
+          <p>適用對象：教師、講師、研習學員 ｜ 涵蓋所有操作功能、步驟示範、工作區管理與關鍵介面詞彙</p>
+        </div>
+      </div>
+      <div class="quick-links">
+        <a class="quick-link" href="https://create.kahoot.it/" target="_blank" rel="noopener">開啟 create.kahoot.it ↗</a>
+        <a class="quick-link" href="https://kahoot.it/" target="_blank" rel="noopener">學生加入端 kahoot.it ↗</a>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-tab="features">1. 功能地圖與題型總覽</button>
+      <button class="nav-tab" data-tab="walkthrough">2. 步驟式操作示範</button>
+      <button class="nav-tab" data-tab="workspace">3. 工作區管理與教學模式</button>
+      <button class="nav-tab" data-tab="glossary">4. 工作管理關鍵語言辭典</button>
+      <button class="nav-tab" data-tab="sandbox">5. AI 出題與試算表匯入檢核</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: FEATURES -->
+  <section class="section active" id="tab-features">
+    <div class="section-header">
+      <h2>Kahoot! 所有可用操作與功能地圖</h2>
+      <p>點選下方分類篩選，或點擊任一張卡片查看「教學應用情境、免費／付費權限與操作重點」。</p>
+    </div>
+
+    <div class="filter-bar" id="featureFilters">
+      <button class="chip active" data-filter="all">全部功能</button>
+      <button class="chip" data-filter="free">免費版可用 (Free)</button>
+      <button class="chip" data-filter="paid">進階／付費版 (Paid)</button>
+      <button class="chip" data-filter="knowledge">知識測驗題型</button>
+      <button class="chip" data-filter="opinion">觀點與互動收集</button>
+      <button class="chip" data-filter="build">建題與匯入工具</button>
+      <button class="chip" data-filter="host">課堂主持與管理</button>
+    </div>
+
+    <div class="grid-3" id="featureGrid"></div>
+  </section>
+
+  <!-- TAB 2: WALKTHROUGH -->
+  <section class="section" id="tab-walkthrough">
+    <div class="section-header">
+      <h2>步驟式操作示範（從零建立到課堂主持與報表分析）</h2>
+      <p>可於研習現場逐一帶學員點選操作，右側同步顯示 <code>create.kahoot.it</code> 對應介面模擬與關鍵按鈕提示。</p>
+    </div>
+
+    <div class="stepper-layout">
+      <div class="step-list" id="stepList"></div>
+      <div class="step-stage" id="stepStage"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORKSPACE -->
+  <section class="section" id="tab-workspace">
+    <div class="section-header">
+      <h2>工作區管理架構與教學模式對照</h2>
+      <p>掌握 Kahoot! 左側導覽列的工作管理邏輯，以及「即時互動」與「課後作業」的差異。</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 18px;">
+      <div class="panel">
+        <h3>📂 工作區六大管理區塊 (Workspace Navigation)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>介面選單</th>
+              <th>管理職責與常用操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Home</strong><br><span style="color:var(--muted);font-size:0.82rem;">首頁儀表板</span></td>
+              <td>快速檢視最近編輯的 Kahoot、進行中的作業（Active assignments）與最新活動通知。</td>
+            </tr>
+            <tr>
+              <td><strong>Discover</strong><br><span style="color:var(--muted);font-size:0.82rem;">公共題庫探索</span></td>
+              <td>搜尋全球教師公開的測驗；找到適合題目可點 <code>Duplicate</code>（複製）到自己題庫再修改。</td>
+            </tr>
+            <tr>
+              <td><strong>Library</strong><br><span style="color:var(--muted);font-size:0.82rem;">個人／團隊題庫</span></td>
+              <td>核心工作區：管理 <code>My kahoots</code>、草稿（<code>Drafts</code>）、收藏（<code>Favorites</code>）、資料夾（<code>Folders</code>）與他人分享的檔案。</td>
+            </tr>
+            <tr>
+              <td><strong>Reports</strong><br><span style="color:var(--muted);font-size:0.82rem;">學習報表中心</span></td>
+              <td>查看歷次課堂測驗的答對率、最難題目（<code>Difficult questions</code>）、需協助學生名單，支援匯出 Excel。</td>
+            </tr>
+            <tr>
+              <td><strong>Groups</strong><br><span style="color:var(--muted);font-size:0.82rem;">協作群組</span></td>
+              <td>建立學科社群或班級群組，集中分享特定主題的 Kahoot 清單，免去每次重新傳連結。</td>
+            </tr>
+            <tr>
+              <td><strong>Courses</strong><br><span style="color:var(--muted);font-size:0.82rem;">課程路徑（進階）</span></td>
+              <td>將多個 Kahoot、簡報、影片與文件串成完整的單一課程單元，追蹤學生完成進度。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>🎮 兩種派題教學模式對照</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>Host live（課堂即時）</th>
+              <th>Assign（非同步作業）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>適用場景</strong></td>
+              <td>實體教室、線上同步研習、破冰暖身、即時檢核</td>
+              <td>課前預習、課後複習、翻轉教室、自主練習</td>
+            </tr>
+            <tr>
+              <td><strong>學生加入方式</strong></td>
+              <td>輸入 <strong>Game PIN</strong> 或掃描大螢幕 QR Code</td>
+              <td>點擊作業連結或輸入 <strong>Challenge PIN</strong></td>
+            </tr>
+            <tr>
+              <td><strong>節奏控制</strong></td>
+              <td>由教師大螢幕統一控制換題與講解節奏</td>
+              <td>學生在截止期限（Deadline）前依個人步調完成</td>
+            </tr>
+            <tr>
+              <td><strong>防作弊設定</strong></td>
+              <td>可開啟 <code>Nickname generator</code>、隨機題序與選項</td>
+              <td>可關閉計時器（Timer off）、限制單人作答次數</td>
+            </tr>
+            <tr>
+              <td><strong>特色玩法</strong></td>
+              <td>Classic（個人賽）、Team mode（團隊賽）、特殊遊戲模式</td>
+              <td>支援連結 Google Classroom / Microsoft Teams 派發</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="modal-box" style="margin-top: 14px;">
+          <strong>💡 免費版關鍵額度提醒：</strong><br>
+          不同帳號身分（K-12 教師、大專院校、企業／個人）的免費人數上限不同（一般帳號常見上限 10 人，K-12 教育帳號通常可達 40 人）。大型研習若超過上限，建議改用 <strong>Team mode（團隊共用裝置）</strong> 或確認帳號授權。
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>👥 教師端 vs. 學生端 課堂操作流程對照</h3>
+      <div class="grid-2">
+        <div class="modal-box" style="margin:0; border-left-color: var(--k-purple);">
+          <strong>👨‍🏫 教師端（Host：create.kahoot.it）</strong>
+          <ol style="padding-left: 20px; margin-top: 6px; font-size:0.9rem;">
+            <li>進入 <code>Library</code> 選取測驗，點擊 <strong>Host live</strong>。</li>
+            <li>選擇 <strong>Classic mode</strong>（個人）或 <strong>Team mode</strong>（分組），調整 <strong>Settings</strong>（如顯示題目在學生端）。</li>
+            <li>投影大螢幕顯示 <strong>Game PIN</strong> 與 QR Code，等待學生進場（<strong>Lobby</strong>）。</li>
+            <li>人數到齊按 <strong>Start</strong>，每題結束可檢視作答分布並即時講解迷思概念。</li>
+            <li>結束後查看頒獎台（<strong>Podium</strong>）並至 <strong>Reports</strong> 檢視數據。</li>
+          </ol>
+        </div>
+        <div class="modal-box" style="margin:0; border-left-color: var(--k-blue);">
+          <strong>🙋 學生端（Player：kahoot.it 或 App）</strong>
+          <ol style="padding-left: 20px; margin-top: 6px; font-size:0.9rem;">
+            <li>開啟瀏覽器輸入 <code>kahoot.it</code> 或直接掃描老師螢幕上的 QR Code。</li>
+            <li>輸入 6–7 碼 <strong>Game PIN</strong>，按下 <strong>Enter</strong>。</li>
+            <li>輸入暱稱（<strong>Nickname</strong>）或旋轉系統隨機暱稱。</li>
+            <li>看大螢幕題目，在手機／平板上點擊對應的<strong>顏色與幾何形狀</strong>（紅▲、藍◆、黃●、綠■）。</li>
+            <li>連續答對累積 <strong>Answer streak</strong> 加分，最後查看個人排名與回饋。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: GLOSSARY -->
+  <section class="section" id="tab-glossary">
+    <div class="section-header">
+      <h2>工作管理與介面關鍵語言辭典（中英對照）</h2>
+      <p>快速查詢 Kahoot! 英文介面中的所有關鍵按鈕、管理術語與教學意義，支援即時關鍵字過濾。</p>
+    </div>
+
+    <input type="text" class="search-input" id="glossarySearch" placeholder="輸入英文或中文關鍵字搜尋（例如：PIN、Duplicate、Assign、Streak）..." />
+
+    <div class="filter-bar" id="glossaryFilters">
+      <button class="chip active" data-gfilter="all">全部詞彙</button>
+      <button class="chip" data-gfilter="建題編輯">建題編輯</button>
+      <button class="chip" data-gfilter="工作區管理">工作區管理</button>
+      <button class="chip" data-gfilter="課堂主持">課堂主持</button>
+      <button class="chip" data-gfilter="報表分析">報表分析</button>
+      <button class="chip" data-gfilter="匯入與AI">匯入與 AI</button>
+    </div>
+
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </section>
+
+  <!-- TAB 5: SANDBOX -->
+  <section class="section" id="tab-sandbox">
+    <div class="section-header">
+      <h2>AI Agent 出題與 Kahoot! 試算表匯入檢核工具</h2>
+      <p>由於 Kahoot! 無公開建題 API，最穩定的自動化方式是讓 AI Agent 產出符合字數規範的試算表，再於 <code>create.kahoot.it</code> 使用 <strong>Import spreadsheet</strong> 一鍵匯入。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>📝 單題即時字數檢核器（測試規範）</h3>
+        <div class="field" style="margin-bottom: 10px;">
+          <label>
+            <span>Question（題目）</span>
+            <span id="qCount" class="char-ok">0 / 120 字元</span>
+          </label>
+          <input type="text" id="inQ" value="在 Kahoot! 中，哪一種功能可以讓教師一次批量上傳多道選擇題？" />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label><span>Answer 1（紅▲）</span><span id="a1Count" class="char-ok">0 / 75</span></label>
+            <input type="text" id="inA1" value="Import spreadsheet（匯入試算表）" />
+          </div>
+          <div class="field">
+            <label><span>Answer 2（藍◆）</span><span id="a2Count" class="char-ok">0 / 75</span></label>
+            <input type="text" id="inA2" value="Nickname generator（暱稱產生器）" />
+          </div>
+          <div class="field">
+            <label><span>Answer 3（黃●）</span><span id="a3Count" class="char-ok">0 / 75</span></label>
+            <input type="text" id="inA3" value="Lobby music（大廳音樂）" />
+          </div>
+          <div class="field">
+            <label><span>Answer 4（綠■）</span><span id="a4Count" class="char-ok">0 / 75</span></label>
+            <input type="text" id="inA4" value="Podium（頒獎台）" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top: 10px;">
+          <div class="field">
+            <label><span>Time limit（作答秒數）</span></label>
+            <select id="inTime">
+              <option value="5">5 秒</option>
+              <option value="10">10 秒</option>
+              <option value="20" selected>20 秒（預設）</option>
+              <option value="30">30 秒</option>
+              <option value="60">60 秒</option>
+              <option value="90">90 秒</option>
+              <option value="120">120 秒</option>
+              <option value="240">240 秒</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span>Correct answer（正確編號，複選用逗號）</span></label>
+            <input type="text" id="inCorrect" value="1" placeholder="例如 1 或 1,3" />
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnAddRow">加入待匯出清單</button>
+          <button class="btn btn-secondary" id="btnDownloadCsv">下載試算表 CSV（可用 Excel 另存 .xlsx）</button>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <strong>目前待匯出題目清單（<span id="listCount">1</span> 題）：</strong>
+          <div id="questionList" style="margin-top: 8px; font-size:0.86rem;"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🤖 給 AI Agent 用的標準出題指令（Prompt 範本）</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">複製以下指令給任何 AI Agent，即可直接請它依照教材產出完全符合 Kahoot! 匯入規範的表格或 Python `.xlsx` 檔案：</p>
+        <div class="code-box" id="aiPromptText">請根據以下教材內容，為我設計 10 題 Kahoot! 選擇題，並嚴格遵守 Kahoot! 官方試算表匯入格式：
+
+1. 輸出欄位依序為：Question | Answer 1 | Answer 2 | Answer 3 | Answer 4 | Time limit (sec) | Correct answer(s)
+2. Question 不可超過 120 個字元。
+3. 每個 Answer 選項不可超過 75 個字元（至少 2 個選項，建議 4 個選項）。
+4. Time limit 只能填：5, 10, 20, 30, 60, 90, 120, 240 其中之一。
+5. Correct answer(s) 請填數字 1~4（複選以半形逗號隔開，例如 1,3）。
+6. 請直接產出 Markdown 表格，並提供可存成 .xlsx 檔的 CSV 內容。
+
+【教材內容貼在這裡】</div>
+        <button class="btn btn-primary" style="margin-top: 12px;" id="btnCopyPrompt">複製 AI 出題指令</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Feature Detail Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="關閉">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已複製到剪貼簿</div>
+
+<script>
+  // ---------------- DATA ----------------
+  const features = [
+    {
+      title: "選擇題",
+      en: "Quiz (Multiple Choice)",
+      tier: "free",
+      cat: "knowledge",
+      desc: "Kahoot 最經典題型，提供 2–4 個紅藍黃綠幾何圖形選項，可設單選或複選。",
+      useCase: "隨堂知識檢核、觀念辨析、期中期末複習競賽。",
+      tips: "題幹上限 120 字元，選項上限 75 字元。若開複選（Multi-select）請在題目明確提醒學生。"
+    },
+    {
+      title: "是非題",
+      en: "True or False",
+      tier: "free",
+      cat: "knowledge",
+      desc: "快速二選一（對／錯），節奏明快，適合迷思概念釐清。",
+      useCase: "課前破冰、快速抓出常見錯誤認知、低年級或高節奏暖身。",
+      tips: "建議搭配 10–20 秒短計時，答題結束後立即口頭請學生解釋為什麼錯。"
+    },
+    {
+      title: "簡答輸入題",
+      en: "Type Answer",
+      tier: "paid",
+      cat: "knowledge",
+      desc: "學生自行輸入簡短文字或關鍵字，需與預設答案完全相符才得分。",
+      useCase: "英文單字拼寫、數學計算結果、專有名詞記憶測驗。",
+      tips: "可預設最多 4 組可接受的同義詞或大小寫變體，減少誤判。"
+    },
+    {
+      title: "排序題",
+      en: "Puzzle",
+      tier: "paid",
+      cat: "knowledge",
+      desc: "學生需拖曳 4 個選項，排列出正確的時間順序、步驟或大小順序。",
+      useCase: "歷史事件排序、實驗操作流程、程式邏輯順序、句型重組。",
+      tips: "計時建議設在 30–60 秒，讓學生有足夠時間閱讀並拖曳。"
+    },
+    {
+      title: "數值拉桿題",
+      en: "Slider",
+      tier: "paid",
+      cat: "knowledge",
+      desc: "學生拉動數值軸猜測正確數字（年份、百分比、溫度、距離等），越接近越高分。",
+      useCase: "數據估計、歷史年份、統計概念與科學量測直覺訓練。",
+      tips: "可設定容許誤差範圍（Margin of error），即使沒完全猜中也能給部分分數。"
+    },
+    {
+      title: "圖片定位題",
+      en: "Pin Answer",
+      tier: "paid",
+      cat: "knowledge",
+      desc: "上傳一張圖片，讓學生在地圖、構造圖或介面截圖上點擊正確位置。",
+      useCase: "地理國家位置、人體器官構造、軟體介面按鈕辨識。",
+      tips: "非常適合軟體操作教學，直接截圖請學生點出功能按鈕位置！"
+    },
+    {
+      title: "即時投票",
+      en: "Poll",
+      tier: "paid",
+      cat: "opinion",
+      desc: "沒有標準答案也不計分，純粹即時收集全班立場與偏好。",
+      useCase: "課堂氣氛調查、分組主題表決、導入討論前的立場表態。",
+      tips: "很適合放在測驗第 1 題當暖身，降低學員答錯的焦慮感。"
+    },
+    {
+      title: "文字雲",
+      en: "Word Cloud",
+      tier: "paid",
+      cat: "opinion",
+      desc: "學生輸入 1–2 個詞彙，越多人輸入的詞字體會越大，即時呈現在螢幕上。",
+      useCase: "課前聯想、研習心得關鍵字、腦力激盪收斂共識。",
+      tips: "注意 16 歲以下受保護學生帳號在某些區域可能受隱私規範限制無法輸入開放文字。"
+    },
+    {
+      title: "開放問答 / 腦力激盪",
+      en: "Open-ended / Brainstorm",
+      tier: "paid",
+      cat: "opinion",
+      desc: "收集較長文字想法，腦力激盪模式還可讓全班對所有人的點子進行投票按讚。",
+      useCase: "專題發想、反思回饋、分組討論後的成果彙整。",
+      tips: "教師端可先將類似點子拖曳分組（Group ideas），再讓全班票選最佳方案。"
+    },
+    {
+      title: "試算表批量匯入",
+      en: "Import Spreadsheet (.xlsx)",
+      tier: "free",
+      cat: "build",
+      desc: "下載官方 Excel 範本，填寫題目與選項後一次匯入多道選擇題。",
+      useCase: "搭配 AI Agent 自動出題、將既有題庫快速轉成 Kahoot。",
+      tips: "僅支援 Quiz（選擇題），不支援在 Excel 裡直接夾帶圖片；匯入後可在網頁補圖。"
+    },
+    {
+      title: "簡報與 PDF 匯入 / AI 生題",
+      en: "Import Slides / Kahoot! AI",
+      tier: "paid",
+      cat: "build",
+      desc: "可直接匯入 PowerPoint / Google Slides / PDF，或用內建 AI 依主題與文件自動產生題目。",
+      useCase: "把現有教學簡報穿插互動題，打造『講解一頁 → 測驗一題』的互動課堂。",
+      tips: "免費版若無此權限，可改用外部 AI Agent 產出 Excel 再用 Import Spreadsheet 匯入。"
+    },
+    {
+      title: "題庫搜尋與複製",
+      en: "Question Bank & Discover",
+      tier: "free",
+      cat: "build",
+      desc: "在建題時直接搜尋其他教師公開的單一題目加入，或在 Discover 複製整份測驗修改。",
+      useCase: "快速備課、跨校教師共享題庫、改編既有教材。",
+      tips: "善用 Duplicate（複製）功能，把別人的好題目變成自己的版本再微調。"
+    },
+    {
+      title: "課堂即時主持",
+      en: "Host Live (Classic / Team)",
+      tier: "free",
+      cat: "host",
+      desc: "現場大螢幕投影題目，學生掃 QR Code 或輸 Game PIN 搶答，內建音效與排行榜。",
+      useCase: "實體教室、同步視訊研習、活動現場帶動氣氛。",
+      tips: "若現場人數超過免費上限，可切換 Team mode 讓每組共用一台手機或平板。"
+    },
+    {
+      title: "非同步作業派發",
+      en: "Assign (Self-paced)",
+      tier: "free",
+      cat: "host",
+      desc: "設定截止時間並產生作業連結，讓學生回家用自己的步調完成測驗。",
+      useCase: "課前預習診斷、課後複習作業、請假學生補考。",
+      tips: "派發作業時建議關閉計時器（Timer off），讓學生專注思考而非搶快亂猜。"
+    },
+    {
+      title: "學習數據報表",
+      en: "Reports & Analytics",
+      tier: "free",
+      cat: "host",
+      desc: "自動紀錄每場測驗的平均正確率、每題作答分布與個別學生表現。",
+      useCase: "找出全班最容易錯的『魔王題』、追蹤補救教學對象、匯出成績存檔。",
+      tips: "基礎總覽免費可用；進階逐題分析、合併多場報表（Combine reports）與完整匯出依方案權限開放。"
+    }
+  ];
+
+  const steps = [
+    {
+      title: "登入並進入工作區",
+      subtitle: "認識 create.kahoot.it 主控台與建立入口",
+      goal: "成功進入教師工作區，找到 Library（題庫）與 Create（建立）按鈕。",
+      uiTerms: ["Log in", "Library", "Create", "Workspace"],
+      checklist: [
+        "開啟瀏覽器前往 https://create.kahoot.it/ 並登入帳號（Google / Microsoft / Email）。",
+        "確認左側導覽列：Home、Discover、Library、Reports。",
+        "點擊右上角藍色的 Create 按鈕，準備建立第一份教學測驗。"
+      ],
+      mockup: `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <span class="ui-pill">🏠 Home</span>
+            <span class="ui-pill">🔍 Discover</span>
+            <span class="ui-pill">📚 Library</span>
+            <span class="ui-pill">📊 Reports</span>
+          </div>
+          <span class="ui-pill highlight">＋ Create（點這裡建立）</span>
+        </div>
+        <div style="background:#fff; padding:14px; border-radius:10px; border:1px dashed #c8d0e8; font-size:0.88rem; color:#4b5370;">
+          💡 <strong>講師示範重點：</strong>請提醒學員區分兩個網址——老師備課與主持用 <code>create.kahoot.it</code>，學生答題用 <code>kahoot.it</code>。
+        </div>
+      `
+    },
+    {
+      title: "選擇建立方式",
+      subtitle: "從空白畫布、範本或 AI／匯入開始",
+      goal: "依備課情境選擇最省時的建立起點。",
+      uiTerms: ["Blank canvas", "Templates", "Kahoot! AI", "Import spreadsheet"],
+      checklist: [
+        "點擊 Create → 選擇 Kahoot（測驗）。",
+        "手動從頭設計請選 Blank canvas（空白畫布）。",
+        "若已有 AI 產出的題目清單，可先進入空白畫布，下一步直接使用 Import spreadsheet。"
+      ],
+      mockup: `
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:10px;">
+          <div style="background:#fff; padding:14px; border-radius:10px; border:2px solid var(--k-blue); text-align:center;">
+            <div style="font-size:1.5rem;">📄</div>
+            <strong>Blank canvas</strong>
+            <div style="font-size:0.78rem; color:var(--k-blue); font-weight:700;">新手／匯入推薦</div>
+          </div>
+          <div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #d7dce8; text-align:center;">
+            <div style="font-size:1.5rem;">✨</div>
+            <strong>Kahoot! AI</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">輸入主題／PDF 生題</div>
+          </div>
+          <div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #d7dce8; text-align:center;">
+            <div style="font-size:1.5rem;">🧩</div>
+            <strong>Templates</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">套用官方教學範本</div>
+          </div>
+        </div>
+      `
+    },
+    {
+      title: "編輯題目與設定參數",
+      subtitle: "輸入題幹、四色選項、正確答案與計時",
+      goal: "熟練右側參數面板（Question type、Time limit、Points、Answer options）。",
+      uiTerms: ["Time limit", "Points", "Single select", "Multi-select", "Add media"],
+      checklist: [
+        "在上方輸入題目（最多 120 字元），可於中間區域插入圖片或 YouTube 影片。",
+        "填入 2–4 個選項（各限 75 字元），並勾選正確答案旁的圓圈。",
+        "於右側面板設定作答時間（Time limit）與計分方式（Standard / Double points / No points）。"
+      ],
+      mockup: `
+        <div style="background:#fff; padding:12px; border-radius:10px; border:1px solid #d7dce8; margin-bottom:10px;">
+          <div style="font-weight:700; text-align:center; padding:8px; background:#f4f6fc; border-radius:8px;">
+            ❓ 題目輸入區（上限 120 字元）
+          </div>
+          <div style="display:flex; justify-content:center; gap:8px; margin:10px 0; flex-wrap:wrap;">
+            <span class="ui-pill">⏱ Time limit: 20 sec</span>
+            <span class="ui-pill">⭐ Points: Standard</span>
+            <span class="ui-pill highlight">☑ Answer options: Single select</span>
+          </div>
+          <div class="kahoot-answers-demo">
+            <div class="k-ans k-red"><span>▲ 選項 1（正確）</span><span>✅</span></div>
+            <div class="k-ans k-blue"><span>◆ 選項 2</span><span>◯</span></div>
+            <div class="k-ans k-yellow"><span>● 選項 3</span><span>◯</span></div>
+            <div class="k-ans k-green"><span>■ 選項 4</span><span>◯</span></div>
+          </div>
+        </div>
+      `
+    },
+    {
+      title: "批量匯入 Excel 試算表（AI 工作流核心）",
+      subtitle: "一鍵將 10–50 道題目匯入 Kahoot!",
+      goal: "學會下載範本與拖曳上傳 `.xlsx`，省下逐題複製貼上的時間。",
+      uiTerms: ["Add question", "Import spreadsheet", "Download our template", "Upload"],
+      checklist: [
+        "點擊左側欄的 Add question 按鈕，在下方找到並點擊 Import spreadsheet。",
+        "初次使用可點 Download our template 下載官方 .xlsx 範本。",
+        "將 AI Agent 產出並存好的 .xlsx 檔拖曳上傳，系統會自動檢查字數並匯入所有選擇題。"
+      ],
+      mockup: `
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+          <div style="flex:1; min-width:200px; background:#fff; padding:14px; border-radius:10px; border:1px solid #d7dce8;">
+            <div style="font-weight:700; margin-bottom:8px;">左側題目欄操作</div>
+            <span class="ui-pill highlight">＋ Add question</span><br/>
+            <span class="ui-pill highlight-green">📥 Import spreadsheet</span>
+          </div>
+          <div style="flex:1.4; min-width:240px; background:#fff; padding:14px; border-radius:10px; border:2px dashed var(--k-green); text-align:center;">
+            <div style="font-size:1.4rem;">📊</div>
+            <strong>拖曳 .xlsx 檔案到此處上傳</strong>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">支援欄位：Question / Ans 1-4 / Time / Correct</div>
+          </div>
+        </div>
+      `
+    },
+    {
+      title: "儲存、發佈與課堂主持",
+      subtitle: "設定標題與權限，啟動即時對戰或派發作業",
+      goal: "完成 Save 並了解 Host live 與 Assign 的啟動步驟。",
+      uiTerms: ["Settings", "Save", "Visibility", "Host live", "Assign", "Game PIN"],
+      checklist: [
+        "點擊上方 Settings 填入測驗標題（Title）、說明與隱私權限（Public 公開 / Private 私人）。",
+        "點擊右上角 Save 儲存測驗，回到 Library 即可看到成品。",
+        "上課時點 Host live → 選擇 Classic mode → 投影 Game PIN 與 QR Code 讓學生加入。"
+      ],
+      mockup: `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#fff; padding:14px; border-radius:10px; border:1px solid #d7dce8;">
+          <div>
+            <div style="font-size:0.8rem; color:var(--muted);">已儲存的測驗</div>
+            <strong>115 資訊融入教學隨堂測驗（10 題）</strong>
+          </div>
+          <div>
+            <span class="ui-pill highlight-green">▶ Host live（即時主持）</span>
+            <span class="ui-pill highlight">📅 Assign（派發作業）</span>
+          </div>
+        </div>
+        <div style="margin-top:10px; background:#2b1259; color:#fff; padding:12px; border-radius:10px; text-align:center;">
+          <div style="font-size:0.8rem; opacity:0.85;">大廳投影畫面（Lobby）</div>
+          <div style="font-size:1.5rem; font-weight:900; letter-spacing:3px; margin:4px 0;">Game PIN: 482 9103</div>
+          <div style="font-size:0.8rem;">學生請至 kahoot.it 輸入 PIN 或掃描右側 QR Code</div>
+        </div>
+      `
+    },
+    {
+      title: "檢視報表與課後檢討",
+      subtitle: "從數據找出迷思概念並留存評量紀錄",
+      goal: "利用 Reports 面板進行形成性評量分析。",
+      uiTerms: ["Reports", "Summary", "Players", "Questions", "Difficult questions", "Download report"],
+      checklist: [
+        "測驗結束後，進入左側 Reports 點開剛完成的場次。",
+        "在 Summary 查看全班平均答對率與 Difficult questions（答對率最低的題目）。",
+        "切到 Players 查看需補救的學生，或點擊右上角 Download report 匯出 Excel 留存。"
+      ],
+      mockup: `
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:10px;">
+          <div style="background:#fff; padding:12px; border-radius:10px; text-align:center; border:1px solid #d7dce8;">
+            <div style="font-size:0.78rem; color:var(--muted);">平均正確率</div>
+            <div style="font-size:1.4rem; font-weight:900; color:var(--k-green);">78%</div>
+          </div>
+          <div style="background:#fff; padding:12px; border-radius:10px; text-align:center; border:1px solid #d7dce8;">
+            <div style="font-size:0.78rem; color:var(--muted);">參與人數</div>
+            <div style="font-size:1.4rem; font-weight:900; color:var(--k-purple);">32 人</div>
+          </div>
+          <div style="background:#fff; padding:12px; border-radius:10px; text-align:center; border:2px solid var(--k-red);">
+            <div style="font-size:0.78rem; color:var(--k-red); font-weight:700;">魔王題警告</div>
+            <div style="font-size:1.4rem; font-weight:900; color:var(--k-red);">第 4 題</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <span class="ui-pill highlight">⬇ Download report (.xlsx)</span>
+        </div>
+      `
+    }
+  ];
+
+  const glossaryTerms = [
+    { en: "Create / Blank canvas", zh: "建立 / 空白畫布", cat: "建題編輯", desc: "從零開始新建一份 Kahoot 測驗的起點按鈕。" },
+    { en: "Question type", zh: "題目類型", cat: "建題編輯", desc: "切換選擇題、是非題、簡答、排序、投票、文字雲等題型。" },
+    { en: "Time limit", zh: "作答時間限制", cat: "建題編輯", desc: "單題倒數秒數（5 秒～240 秒），依題目閱讀長度調整。" },
+    { en: "Points (Standard / Double / No points)", zh: "計分方式（標準／雙倍／不計分）", cat: "建題編輯", desc: "答越快分數越高；雙倍計分常用於決勝題；觀點題可設不計分。" },
+    { en: "Answer options (Single / Multi-select)", zh: "作答選項（單選／複選）", cat: "建題編輯", desc: "控制該題是單一正確答案或需要複選多個答案。" },
+    { en: "Library / My kahoots", zh: "題庫 / 我的測驗", cat: "工作區管理", desc: "存放個人所有已建立、草稿與複製來的測驗總管。" },
+    { en: "Folders", zh: "資料夾", cat: "工作區管理", desc: "依學期、科目或單元分類整理大量的 Kahoot 測驗。" },
+    { en: "Duplicate", zh: "複製副本", cat: "工作區管理", desc: "將自己或別人的公開測驗複製一份出來修改，不影響原檔。" },
+    { en: "Visibility (Public / Private)", zh: "公開權限（公開／私人）", cat: "工作區管理", desc: "決定測驗是否可被其他教師在 Discover 搜尋到，或僅自己可見。" },
+    { en: "Drafts", zh: "草稿區", cat: "工作區管理", desc: "尚未完成儲存或缺少必填欄位的未完成測驗會自動留存於此。" },
+    { en: "Host live", zh: "課堂即時主持", cat: "課堂主持", desc: "啟動現場投影搶答模式，適合實體課堂與同步線上研習。" },
+    { en: "Assign", zh: "指派課後作業", cat: "課堂主持", desc: "建立有截止日期的非同步挑戰，學生可在家自行完成。" },
+    { en: "Game PIN", zh: "遊戲進場碼", cat: "課堂主持", desc: "每次開局自動產生的 6–7 位數字，學生在 kahoot.it 輸入即可加入。" },
+    { en: "Lobby", zh: "遊戲等待大廳", cat: "課堂主持", desc: "學生輸入 PIN 後等待開局的畫面，可看到所有進場暱稱與背景音樂。" },
+    { en: "Nickname generator", zh: "隨機暱稱產生器", cat: "課堂主持", desc: "系統自動幫學生配對趣味暱稱，避免學生亂打不雅字眼。" },
+    { en: "Classic mode / Team mode", zh: "個人模式 / 團隊模式", cat: "課堂主持", desc: "一人一機競爭，或多人共用一台裝置分組討論作答。" },
+    { en: "Answer streak", zh: "連續答對加成", cat: "課堂主持", desc: "連續答對多題會獲得額外連擊加分，提升遊戲刺激度。" },
+    { en: "Podium", zh: "頒獎台", cat: "課堂主持", desc: "測驗結束時顯示前三名玩家與最高分紀錄的結算畫面。" },
+    { en: "Reports", zh: "學習報表中心", cat: "報表分析", desc: "記錄歷次測驗的完整成績與答題統計，支援課後診斷。" },
+    { en: "Difficult questions", zh: "困難題（魔王題）", cat: "報表分析", desc: "系統自動標示全班答對率低於門檻的題目，方便教師重點講解。" },
+    { en: "Combine reports", zh: "合併報表", cat: "報表分析", desc: "將多次測驗或跨班級的成績報表合併，追蹤長期學習成效。" },
+    { en: "Import spreadsheet", zh: "匯入試算表", cat: "匯入與AI", desc: "上傳符合官方格式的 .xlsx Excel 檔，一次批量建立大量選擇題。" },
+    { en: "Question bank", zh: "題庫搜尋", cat: "匯入與AI", desc: "編輯時直接輸入關鍵字搜尋全球現成題目，點一下即可加入。" },
+    { en: "Kahoot! AI / PDF to Kahoot", zh: "AI 自動出題", cat: "匯入與AI", desc: "輸入主題、網址或上傳 PDF 教材，由內建 AI 自動生成測驗題。" }
+  ];
+
+  // ---------------- TAB NAVIGATION ----------------
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ---------------- TAB 1: FEATURES ----------------
+  let currentFeatureFilter = "all";
+  const featureGrid = document.getElementById("featureGrid");
+
+  function renderFeatures() {
+    const filtered = features.filter(f => {
+      if (currentFeatureFilter === "all") return true;
+      if (currentFeatureFilter === "free" || currentFeatureFilter === "paid") return f.tier === currentFeatureFilter;
+      return f.cat === currentFeatureFilter;
+    });
+
+    featureGrid.innerHTML = filtered.map((f, idx) => `
+      <div class="card" data-idx="${features.indexOf(f)}">
+        <div class="card-top">
+          <div>
+            <div class="card-title">${f.title}</div>
+            <div class="card-en">${f.en}</div>
+          </div>
+          <span class="badge ${f.tier === "free" ? "badge-free" : "badge-paid"}">
+            ${f.tier === "free" ? "免費可用" : "進階／付費"}
+          </span>
+        </div>
+        <div class="card-desc">${f.desc}</div>
+        <div class="card-footer">
+          <span>查看教學應用與技巧</span>
+          <span>→</span>
+        </div>
+      </div>
+    `).join("");
+
+    featureGrid.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", () => openFeatureModal(features[card.dataset.idx]));
+    });
+  }
+
+  document.querySelectorAll("#featureFilters .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#featureFilters .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentFeatureFilter = chip.dataset.filter;
+      renderFeatures();
+    });
+  });
+
+  // Modal
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalContent = document.getElementById("modalContent");
+
+  function openFeatureModal(f) {
+    modalContent.innerHTML = `
+      <span class="badge ${f.tier === "free" ? "badge-free" : "badge-paid"}" style="margin-bottom:8px; display:inline-block;">
+        ${f.tier === "free" ? "免費版可用 (Free)" : "進階／付費方案 (Paid)"}
+      </span>
+      <h3>${f.title}</h3>
+      <div class="card-en" style="margin-bottom:12px;">${f.en}</div>
+      <p style="font-size:0.95rem; margin-bottom:12px;">${f.desc}</p>
+      <div class="modal-box">
+        <strong>🎯 教學應用情境：</strong><br>${f.useCase}
+      </div>
+      <div class="modal-box" style="border-left-color: var(--k-green);">
+        <strong>💡 講師實戰提示：</strong><br>${f.tips}
+      </div>
+    `;
+    modalBackdrop.classList.add("open");
+  }
+
+  document.getElementById("modalClose").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+  modalBackdrop.addEventListener("click", e => {
+    if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+  });
+
+  renderFeatures();
+
+  // ---------------- TAB 2: WALKTHROUGH ----------------
+  let currentStep = 0;
+  const completedChecks = {};
+
+  function renderWalkthrough() {
+    const stepList = document.getElementById("stepList");
+    stepList.innerHTML = steps.map((s, i) => `
+      <button class="step-item ${i === currentStep ? "active" : ""} ${i < currentStep ? "done" : ""}" data-step="${i}">
+        <div class="step-num">${i < currentStep ? "✓" : i + 1}</div>
+        <div>
+          <div style="font-weight:700; font-size:0.92rem;">${s.title}</div>
+          <div style="font-size:0.78rem; color:var(--muted);">${s.subtitle}</div>
+        </div>
+      </button>
+    `).join("");
+
+    stepList.querySelectorAll(".step-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentStep = Number(btn.dataset.step);
+        renderWalkthrough();
+      });
+    });
+
+    const s = steps[currentStep];
+    const pct = Math.round(((currentStep + 1) / steps.length) * 100);
+    const stage = document.getElementById("stepStage");
+
+    stage.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.84rem; color:var(--muted);">
+        <span>示範進度：步驟 ${currentStep + 1} / ${steps.length}</span>
+        <span>${pct}%</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${pct}%"></div>
+      </div>
+
+      <h3 style="font-size:1.35rem; color:var(--k-purple-dark); margin-bottom:4px;">Step ${currentStep + 1}：${s.title}</h3>
+      <p style="color:var(--muted); font-size:0.93rem; margin-bottom:10px;">🎯 <strong>本步驟目標：</strong>${s.goal}</p>
+
+      <div style="margin-bottom:10px;">
+        <span style="font-size:0.82rem; font-weight:700; color:var(--muted);">關鍵介面語言：</span>
+        ${s.uiTerms.map(t => `<span class="card-en" style="margin-right:4px;">${t}</span>`).join("")}
+      </div>
+
+      <div class="mockup-window">
+        <div class="mockup-topbar">
+          <div class="mockup-dots">
+            <span class="dot" style="background:#ff5f56;"></span>
+            <span class="dot" style="background:#ffbd2e;"></span>
+            <span class="dot" style="background:#27c93f;"></span>
+            <span style="margin-left:8px; opacity:0.85;">create.kahoot.it — 介面操作示範</span>
+          </div>
+          <span>Step ${currentStep + 1}</span>
+        </div>
+        <div class="mockup-body">${s.mockup}</div>
+      </div>
+
+      <strong style="font-size:0.95rem;">✅ 課堂實作檢查清單（可點擊勾選）：</strong>
+      <ul class="checklist">
+        ${s.checklist.map((item, idx) => {
+          const key = `${currentStep}-${idx}`;
+          const checked = completedChecks[key] ? "checked" : "";
+          return `
+            <li>
+              <input type="checkbox" data-key="${key}" ${checked} />
+              <span>${item}</span>
+            </li>
+          `;
+        }).join("")}
+      </ul>
+
+      <div class="step-nav-btns">
+        <button class="btn btn-secondary" id="prevStep" ${currentStep === 0 ? "disabled" : ""}>← 上一步</button>
+        <button class="btn btn-primary" id="nextStep" ${currentStep === steps.length - 1 ? "disabled" : ""}>下一步 →</button>
+      </div>
+    `;
+
+    stage.querySelectorAll(".checklist li").forEach(li => {
+      const cb = li.querySelector("input");
+      li.addEventListener("click", e => {
+        if (e.target !== cb) cb.checked = !cb.checked;
+        completedChecks[cb.dataset.key] = cb.checked;
+      });
+    });
+
+    document.getElementById("prevStep").addEventListener("click", () => {
+      if (currentStep > 0) { currentStep--; renderWalkthrough(); }
+    });
+    document.getElementById("nextStep").addEventListener("click", () => {
+      if (currentStep < steps.length - 1) { currentStep++; renderWalkthrough(); }
+    });
+  }
+
+  renderWalkthrough();
+
+  // ---------------- TAB 4: GLOSSARY ----------------
+  let gFilter = "all";
+  let gQuery = "";
+
+  function renderGlossary() {
+    const grid = document.getElementById("glossaryGrid");
+    const q = gQuery.trim().toLowerCase();
+    const list = glossaryTerms.filter(t => {
+      const matchCat = gFilter === "all" || t.cat === gFilter;
+      const matchText = !q || t.en.toLowerCase().includes(q) || t.zh.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+
+    if (!list.length) {
+      grid.innerHTML = `<div style="color:var(--muted); padding:16px;">找不到符合「${gQuery}」的關鍵詞彙。</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(t => `
+      <div class="term-card">
+        <div class="term-en">${t.en}</div>
+        <div class="term-zh">${t.zh}</div>
+        <div class="term-desc">${t.desc}</div>
+        <span class="term-cat">${t.cat}</span>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("glossarySearch").addEventListener("input", e => {
+    gQuery = e.target.value;
+    renderGlossary();
+  });
+
+  document.querySelectorAll("#glossaryFilters .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#glossaryFilters .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      gFilter = chip.dataset.gfilter;
+      renderGlossary();
+    });
+  });
+
+  renderGlossary();
+
+  // ---------------- TAB 5: SANDBOX ----------------
+  const savedQuestions = [
+    {
+      q: "在 Kahoot! 中，哪一種功能可以讓教師一次批量上傳多道選擇題？",
+      a1: "Import spreadsheet（匯入試算表）",
+      a2: "Nickname generator（暱稱產生器）",
+      a3: "Lobby music（大廳音樂）",
+      a4: "Podium（頒獎台）",
+      time: "20",
+      correct: "1"
+    }
+  ];
+
+  function updateCounters() {
+    const check = (inputId, labelId, max) => {
+      const len = document.getElementById(inputId).value.length;
+      const el = document.getElementById(labelId);
+      el.textContent = `${len} / ${max}${max === 120 ? " 字元" : ""}`;
+      el.className = len > max ? "char-over" : "char-ok";
+    };
+    check("inQ", "qCount", 120);
+    check("inA1", "a1Count", 75);
+    check("inA2", "a2Count", 75);
+    check("inA3", "a3Count", 75);
+    check("inA4", "a4Count", 75);
+  }
+
+  ["inQ", "inA1", "inA2", "inA3", "inA4"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateCounters);
+  });
+
+  function renderSavedList() {
+    document.getElementById("listCount").textContent = savedQuestions.length;
+    document.getElementById("questionList").innerHTML = savedQuestions.map((item, i) => `
+      <div style="background:#f8f9fd; padding:8px 10px; border-radius:8px; margin-bottom:6px; display:flex; justify-content:space-between; gap:8px; align-items:center;">
+        <div><strong>#${i + 1}</strong> ${item.q} <span style="color:var(--k-green); font-weight:700;">(答案: ${item.correct} / ${item.time}s)</span></div>
+        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.76rem;" onclick="removeQuestion(${i})">刪除</button>
+      </div>
+    `).join("");
+  }
+
+  window.removeQuestion = function(idx) {
+    savedQuestions.splice(idx, 1);
+    renderSavedList();
+  };
+
+  document.getElementById("btnAddRow").addEventListener("click", () => {
+    const q = document.getElementById("inQ").value.trim();
+    const a1 = document.getElementById("inA1").value.trim();
+    const a2 = document.getElementById("inA2").value.trim();
+    const a3 = document.getElementById("inA3").value.trim();
+    const a4 = document.getElementById("inA4").value.trim();
+    const time = document.getElementById("inTime").value;
+    const correct = document.getElementById("inCorrect").value.trim();
+
+    if (!q || !a1 || !a2) return showToast("請至少填寫題目與前 2 個選項！");
+    if (q.length > 120 || [a1, a2, a3, a4].some(a => a.length > 75)) {
+      return showToast("字數超過 Kahoot! 限制，請先縮短文字！");
+    }
+
+    savedQuestions.push({ q, a1, a2, a3, a4, time, correct: correct || "1" });
+    renderSavedList();
+    showToast("已加入待匯出清單！");
+  });
+
+  document.getElementById("btnDownloadCsv").addEventListener("click", () => {
+    if (!savedQuestions.length) return showToast("清單目前是空的！");
+    const header = ["Question", "Answer 1", "Answer 2", "Answer 3", "Answer 4", "Time limit (sec)", "Correct answer(s)"];
+    const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = [header.map(esc).join(",")].concat(
+      savedQuestions.map(x => [x.q, x.a1, x.a2, x.a3, x.a4, x.time, x.correct].map(esc).join(","))
+    );
+    const bom = "\uFEFF";
+    const blob = new Blob([bom + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kahoot_import_template.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("已下載 CSV，用 Excel 開啟另存為 .xlsx 即可匯入 Kahoot!");
+  });
+
+  document.getElementById("btnCopyPrompt").addEventListener("click", () => {
+    navigator.clipboard.writeText(document.getElementById("aiPromptText").textContent);
+    showToast("已複製 AI 出題指令！");
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  updateCounters();
+  renderSavedList();
+</script>
+</body>
+</html>
